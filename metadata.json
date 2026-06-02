@@ -1,0 +1,6 @@
+{
+  "name": "Build-In",
+  "description": "A future-ready career intelligence prototype that helps users explore tech roles, future skills, AI impact assessment, and personalized rule-based roadmaps.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

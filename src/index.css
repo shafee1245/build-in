@@ -1,0 +1,84 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Custom Scrollbars for light visual theme compatibility */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* ============================================================
+   @MEDIA PRINT — Certificate PDF Export Isolation
+   When window.print() is triggered from CertificateModal,
+   ONLY the #certificate-print-zone renders. All navigation,
+   modal chrome, backdrop overlays, and action buttons are
+   hidden so the PDF canvas is a clean, professional document.
+   ============================================================ */
+@media print {
+  /* Hide the entire body initially */
+  body * {
+    visibility: hidden !important;
+    overflow: visible !important;
+  }
+
+  /* Then reveal ONLY the certificate zone and all its children */
+  #certificate-print-zone,
+  #certificate-print-zone * {
+    visibility: visible !important;
+  }
+
+  /* Position the certificate zone to fill the entire print page */
+  #certificate-print-zone {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    min-width: unset !important;
+    aspect-ratio: unset !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    background: #ffffff !important;
+    /* Ensure print canvas fills the A4 landscape page */
+    display: flex !important;
+    flex-direction: column !important;
+  }
+
+  /* Ensure the certificate content fills available space */
+  #certificate-print-zone > * {
+    flex: 1;
+  }
+
+  /* Page setup: A4 landscape, zero margins for borderless output */
+  @page {
+    size: A4 landscape;
+    margin: 0;
+  }
+
+  /* Guarantee no scrollbar artifacts or clipping in print output */
+  html,
+  body {
+    overflow: hidden !important;
+    height: 100% !important;
+    width: 100% !important;
+    background: #ffffff !important;
+  }
+}
